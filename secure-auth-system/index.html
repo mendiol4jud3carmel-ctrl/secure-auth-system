@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Secure Authentication System">
+    <title>Secure Auth System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Security indicator -->
+    <div class="security-badge" id="securityBadge">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1L3 3V7C3 10.5 5.5 13.5 8 14.5C10.5 13.5 13 10.5 13 7V3L8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M6 8L7.5 9.5L10 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Secure Connection</span>
+    </div>
+
+    <!-- Login View -->
+    <div class="auth-container" id="loginView">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Sign In</h1>
+                <p>Access your secure account</p>
+            </div>
+
+            <form id="loginForm" class="auth-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="login_username">Username or Email</label>
+                    <input 
+                        type="text" 
+                        id="login_username" 
+                        name="username" 
+                        required 
+                        autocomplete="username"
+                        spellcheck="false"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login_password">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="login_password" 
+                            name="password" 
+                            required 
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="login_password">
+                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 4C5 4 2 10 2 10s3 6 8 6 8-6 8-6-3-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-message" id="loginMessage"></div>
+
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <span>Sign In</span>
+                    <div class="btn-loader"></div>
+                </button>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Create one</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration View -->
+    <div class="auth-container hidden" id="registerView">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join our secure platform</p>
+            </div>
+
+            <form id="registerForm" class="auth-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="reg_fullname">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="reg_fullname" 
+                        name="full_name" 
+                        required 
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_username">Username</label>
+                    <input 
+                        type="text" 
+                        id="reg_username" 
+                        name="username" 
+                        required 
+                        autocomplete="username"
+                        spellcheck="false"
+                    >
+                    <small class="field-hint">Letters, numbers, and underscores only</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="reg_email" 
+                        name="email" 
+                        required 
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_password">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="reg_password" 
+                            name="password" 
+                            required 
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="reg_password">
+                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 4C5 4 2 10 2 10s3 6 8 6 8-6 8-6-3-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill"></div>
+                        </div>
+                        <span class="strength-text"></span>
+                    </div>
+                </div>
+
+                <div class="password-requirements">
+                    <div class="requirement" data-requirement="length">
+                        <svg width="16" height="16" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="requirement" data-requirement="uppercase">
+                        <svg width="16" height="16" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>One uppercase letter</span>
+                    </div>
+                    <div class="requirement" data-requirement="lowercase">
+                        <svg width="16" height="16" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>One lowercase letter</span>
+                    </div>
+                    <div class="requirement" data-requirement="number">
+                        <svg width="16" height="16" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>One number</span>
+                    </div>
+                    <div class="requirement" data-requirement="special">
+                        <svg width="16" height="16" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>One special character</span>
+                    </div>
+                </div>
+
+                <div class="form-message" id="registerMessage"></div>
+
+                <button type="submit" class="btn btn-primary" id="registerBtn">
+                    <span>Create Account</span>
+                    <div class="btn-loader"></div>
+                </button>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div class="dashboard-container hidden" id="dashboardView">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div class="user-details">
+                    <h2 id="userName">User</h2>
+                    <p id="userEmail">user@example.com</p>
+                </div>
+            </div>
+            <button class="btn btn-secondary" id="logoutBtn">
+                <span>Sign Out</span>
+            </button>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Account Information</h3>
+                </div>
+                <div class="card-content">
+                    <div class="info-row">
+                        <span class="info-label">Username</span>
+                        <span class="info-value" id="dashUsername">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="dashEmail">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value" id="dashFullName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Member Since</span>
+                        <span class="info-value" id="dashCreated">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Last Login</span>
+                        <span class="info-value" id="dashLastLogin">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Security Activity</h3>
+                    <button class="btn-link" id="refreshLogs">Refresh</button>
+                </div>
+                <div class="card-content">
+                    <div class="activity-list" id="activityList">
+                        <div class="loading-state">Loading activity...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
